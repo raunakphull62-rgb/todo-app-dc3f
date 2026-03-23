@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+supabase-py
+python-jose
+pydantic
+passlib
+python-dotenv
+sqlalchemy
+typing-extensions
+datetime
+dateutil
+requests

@@ -1,0 +1,27 @@
+[env]
+DATABASE_URL = ${DATABASE_URL}
+SUPABASE_KEY = ${SUPABASE_KEY}
+SUPABASE_URL = ${SUPABASE_URL}
+SECRET_KEY = ${SECRET_KEY}
+
+[variables]
+DATABASE_URL = "postgresql://user:password@localhost:5432/database"
+SUPABASE_KEY = "your-supabase-key"
+SUPABASE_URL = "https://your-supabase-url.supabase.co"
+SECRET_KEY = "your-secret-key"
+
+[services]
+web = "uvicorn main:app --host 0.0.0.0 --port 8000 --reload"
+
+[deployments]
+web = {
+  platform = "python",
+  autoDeploy = true,
+  environment = "production",
+}
+
+[build]
+command = "pip install -r requirements.txt"
+
+[start]
+command = "railway run web"
